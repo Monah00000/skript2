@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Add-Type -AssemblyName System.Windows.Forms; $w = New-Object -ComObject WScript.Shell; $m = Add-Type -m '[DllImport("user32.dll")] public static extern void mouse_event(int f, int x, int y, int d, int i);' -Name "K" -PassThru; while($true) { [Windows.Forms.Application]::DoEvents(); Start-Sleep -m 30; if ([System.Windows.Forms.Control]::MouseButtons -eq 'Right') { $w.SendKeys('^+C'); Start-Sleep -m 80; $m::mouse_event(0x0002, 0, 0, 0, 0); $m::mouse_event(0x0004, 0, 0, 0, 0); Start-Sleep -m 250 }; if ([System.Windows.Forms.Control]::MouseButtons -eq 'Middle') { $w.SendKeys('{F12}'); Start-Sleep -m 300 } }
+</body>
+</html>
